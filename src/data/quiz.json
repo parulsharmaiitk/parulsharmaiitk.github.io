@@ -1,0 +1,23 @@
+[
+  {
+    "link": "https://techcrunch.com/2026/12/02/bernie-sanders-declares-ai-a-national-emergency-and-calls-upon-congress-to-prevent-a-catastrophe-for-humanity/",
+    "question": "According to TechCrunch, what does Senator Sanders want new legislation to do?",
+    "options": ["Give AI companies more funding", "Pause advanced AI and ban superintelligence", "Move AI companies abroad", "Make AI free for everyone"],
+    "answer": 1,
+    "reason": "He said he wants legislation that pauses advanced AI and bans superintelligence."
+  },
+  {
+    "link": "https://openai.com/index/the-demand-for-frontier-intelligence",
+    "question": "In OpenAI's study, who used large reasoning models more often?",
+    "options": ["People in sales", "People in administration", "Everyone used them equally", "People in technical fields, such as engineering and IT"],
+    "answer": 3,
+    "reason": "OpenAI found that technical users chose them more often than people in areas such as sales."
+  },
+  {
+    "link": "https://huggingface.co/blog/allenai/molmoweb2",
+    "question": "How did reinforcement learning help train MolmoWeb 2?",
+    "options": ["It tried tasks itself and got feedback", "It only copied human examples", "It memorised every website", "It was trained without any websites"],
+    "answer": 0,
+    "reason": "It attempted tasks on live websites, and another AI model judged whether it succeeded."
+  }
+]

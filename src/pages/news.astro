@@ -1,0 +1,125 @@
+---
+// This part runs when the site is built. It brings in the Layout and the data.
+import Layout from '../layouts/Layout.astro';
+import news from '../data/news.json';
+import allQuestions from '../data/quiz.json';
+
+// Only keep questions about the articles shown today.
+const questions = allQuestions.filter((q) =>
+	news.articles.some((article) => article.link === q.link)
+);
+---
+
+<Layout>
+	<h1>AI News</h1>
+	<p>Three AI stories I'm reading. Updated {news.updated}.</p>
+
+	<!-- Make one card for each article in news.json -->
+	{news.articles.map((article) => (
+		<article class="card">
+			<h2><a href={article.link}>{article.title}</a></h2>
+			<p class="small">{article.source} · {article.date}</p>
+		</article>
+	))}
+
+	<!-- Only show the quiz if there are questions for today's articles -->
+	{questions.length > 0 && (
+		<section>
+			<h2>Quick quiz</h2>
+			{questions.map((q) => (
+				<div class="card question" data-answer={q.answer}>
+					<h3>{q.question}</h3>
+					{q.options.map((option) => <button type="button">{option}</button>)}
+					<p class="result" role="status"></p>
+					<p class="reason" hidden>{q.reason}</p>
+				</div>
+			))}
+			<p id="score" role="status"></p>
+		</section>
+	)}
+</Layout>
+
+<script>
+	// This part runs in the visitor's browser.
+	const cards = document.querySelectorAll<HTMLElement>('.question');
+	let answered = 0;
+	let score = 0;
+
+	cards.forEach((card) => {
+		const buttons = card.querySelectorAll('button');
+		const correct = Number(card.dataset.answer);
+
+		buttons.forEach((button, position) => {
+			button.addEventListener('click', () => {
+				// Lock the question and highlight the right answer.
+				buttons.forEach((b) => (b.disabled = true));
+				buttons[correct].classList.add('right');
+
+				const isRight = position === correct;
+				if (isRight) score++;
+				else button.classList.add('wrong');
+				answered++;
+
+				card.querySelector('.result')!.textContent = isRight
+					? 'Correct!'
+					: `Not quite. The answer is: ${buttons[correct].textContent}`;
+				card.querySelector<HTMLElement>('.reason')!.hidden = false;
+
+				if (answered === cards.length) {
+					document.querySelector('#score')!.textContent =
+						`Your score: ${score} out of ${cards.length}`;
+				}
+			});
+		});
+	});
+</script>
+
+<style>
+	.card {
+		background: white;
+		padding: 16px 24px;
+		margin: 16px 0;
+		border-radius: 16px;
+	}
+
+	.card h2 {
+		font-size: 20px;
+		margin: 0;
+	}
+
+	.card a {
+		color: #1f2937;
+	}
+
+	.small {
+		color: #4b5563;
+		margin: 4px 0 0;
+	}
+
+	button {
+		display: block;
+		width: 100%;
+		margin: 8px 0;
+		padding: 12px;
+		font: inherit;
+		text-align: left;
+		color: #1f2937;
+		background: #faf7f2;
+		border: 1px solid #d1d5db;
+		border-radius: 8px;
+		cursor: pointer;
+	}
+
+	.right {
+		background: #bbf7d0;
+	}
+
+	.wrong {
+		background: #fecaca;
+	}
+
+	.result,
+	#score {
+		font-weight: 600;
+	}
+</style>

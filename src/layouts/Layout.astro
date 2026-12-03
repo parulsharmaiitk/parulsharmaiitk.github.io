@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Learning AI Out Loud</title>
+	</head>
+	<body>
+		<nav>
+			<a href="/">Home</a>
+			<a href="/projects">Projects</a>
+			<a href="/news">News</a>
+			<a href="/about">About</a>
+		</nav>
+		<main>
+			<slot />
+		</main>
+	</body>
+</html>
+
+<style>
+	html,
+	body {
+		font-family: system-ui, sans-serif;
+		background:
+			radial-gradient(circle at 15% 20%, #fbcfe8 0%, transparent 40%),
+			radial-gradient(circle at 85% 30%, #ddd6fe 0%, transparent 45%),
+			radial-gradient(circle at 50% 90%, #fed7aa 0%, transparent 40%),
+			#faf7f2;
+		background-attachment: fixed;
+		color: #1f2937;
+		line-height: 1.6;
+	}
+	nav {
+		display: flex;
+		gap: 24px;
+		max-width: 720px;
+		margin: 0 auto;
+		padding: 24px;
+	}
+
+	main {
+		max-width: 720px;
+		margin: 0 auto;
+		padding: 24px;
+	}
+</style>

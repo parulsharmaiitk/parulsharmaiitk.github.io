@@ -1,0 +1,23 @@
+{
+  "updated": "2026-12-02",
+  "articles": [
+    {
+      "title": "Bernie Sanders declares AI a ‘national emergency’ and calls upon Congress to ‘prevent a catastrophe for humanity’",
+      "source": "TechCrunch AI",
+      "date": "2026-12-02",
+      "link": "https://techcrunch.com/2026/12/02/bernie-sanders-declares-ai-a-national-emergency-and-calls-upon-congress-to-prevent-a-catastrophe-for-humanity/"
+    },
+    {
+      "title": "The demand for frontier intelligence",
+      "source": "OpenAI",
+      "date": "2026-12-02",
+      "link": "https://openai.com/index/the-demand-for-frontier-intelligence"
+    },
+    {
+      "title": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
+      "source": "Hugging Face",
+      "date": "2026-12-02",
+      "link": "https://huggingface.co/blog/allenai/molmoweb2"
+    }
+  ]
+}

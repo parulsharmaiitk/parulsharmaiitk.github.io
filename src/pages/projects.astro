@@ -1,0 +1,41 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+	<h1>Projects</h1>
+
+	<article>
+		<h2>Project 1: Building this website with Astro</h2>
+		<p>
+			My first project is the site you're reading. I built it from scratch,
+			one small step at a time, to learn how websites work.
+		</p>
+
+		<h3>Why Astro?</h3>
+		<ul>
+			<li><strong>Fast by default.</strong> Astro turns pages into plain HTML, so they load quickly.</li>
+			<li><strong>Beginner-friendly.</strong> Astro files look a lot like HTML, so I can learn real web basics as I go.</li>
+			<li><strong>Made for content sites.</strong> It suits blogs, logs and portfolios, which is exactly what this site is.</li>
+			<li><strong>Easy pages.</strong> Each file in <code>src/pages</code> becomes a page automatically.</li>
+		</ul>
+
+		<h3>Other options I could have used</h3>
+		<ul>
+			<li><strong>Plain HTML and CSS:</strong> the simplest option, but I'd have to copy the menu into every page by hand.</li>
+			<li><strong>Wix or Squarespace:</strong> drag-and-drop with no code, but I wouldn't learn how websites are built.</li>
+			<li><strong>WordPress:</strong> popular for blogs, but heavier and needs a server and database.</li>
+			<li><strong>Next.js:</strong> powerful, but built for complex web apps and needs more JavaScript knowledge.</li>
+			<li><strong>Hugo, Jekyll or Eleventy:</strong> other site builders like Astro, with different setups.</li>
+		</ul>
+
+		<h3>What I've learned so far</h3>
+		<ul>
+			<li><strong>Pages:</strong> every file in <code>src/pages</code> is a page. <code>index.astro</code> is the homepage, and <code>about.astro</code> becomes <code>/about</code>.</li>
+			<li><strong>Layouts:</strong> a shared frame that wraps every page. I put the tab title, menu and styles there once, and every page gets them.</li>
+			<li><strong>Imports:</strong> how one file borrows a piece from another, like <code>import Layout from '../layouts/Layout.astro'</code>.</li>
+			<li><strong>The dev server:</strong> a small program that shows my site at <code>localhost:4321</code> and refreshes whenever I save.</li>
+			<li><strong>CSS:</strong> how to add spacing, fonts, colours, centring and a gradient background.</li>
+		</ul>
+	</article>
+</Layout>
